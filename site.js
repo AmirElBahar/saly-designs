@@ -1,17 +1,50 @@
-(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const m=$('.mn'),n=$('.nav nav'),f=o=>{n.classList.toggle('ouv',o);m.setAttribute('aria-expanded',o);m.textContent=o?'Fermer':'Menu';document.body.style.overflow=o?'hidden':''};
-m.onclick=()=>f(!n.classList.contains('ouv'));addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('ouv')){f(false);m.focus()}});
-const garde=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},prend=k=>{try{const v=sessionStorage.getItem(k);sessionStorage.removeItem(k);return v}catch(e){return null}};
-// accueil : pastilles de couleur
-const N=$$('.nu button');N.forEach(b=>b.onclick=()=>{N.forEach(x=>x.setAttribute('aria-pressed',x===b));document.body.style.setProperty('--a',b.style.getPropertyValue('--k'));document.body.style.setProperty('--at',b.dataset.t)});
-// projets : tri
-const F=$$('.fi button'),mur=$('.mur');F.forEach(b=>b.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));const g=b.dataset.g;let k=0;$$('li',mur).forEach(l=>{l.hidden=!!g&&l.dataset.g!==g;if(!l.hidden)k++});g?mur.dataset.n=k:delete mur.dataset.n;$('#compte').textContent=k+' projets affichés'});
-// calligraphie : le prénom suit jusqu'au formulaire
-const P=$('#prenom-f');if(P)P.onsubmit=e=>{e.preventDefault();garde('saly',JSON.stringify({t:'calligraphie',m:'Prénom ou mot à calligraphier : '+$('input',P).value.trim()}));location.href='contact.html'};
-// Maison Saly : fiche de la pièce
-const D=$('dialog');$$('[data-piece]').forEach(b=>b.onclick=()=>{$('h2',D).textContent=b.dataset.piece;$('.et',D).textContent='';const p=b.closest('.pc'),v=p.cloneNode(false);v.append($('.cad',p).cloneNode(true));$('.gau',D).replaceChildren(v);D.showModal()});if(D){$('.fe',D).onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()}}
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],B=document.body;
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,souris=matchMedia('(hover:hover) and (pointer:fine)').matches;
+// menu
+const m=$('.mn'),n=$('.nav nav'),f=o=>{n.classList.toggle('ouv',o);m.setAttribute('aria-expanded',o);m.textContent=o?'Fermer':'Menu';B.style.overflow=o?'hidden':''};
+m.onclick=()=>f(!n.classList.contains('ouv'));addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('ouv')){f(false);m.focus()}if(e.key==='Tab'&&n.classList.contains('ouv')){const L=[...$$('a',n),m],i=L.indexOf(document.activeElement);e.preventDefault();L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus()}});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&n.classList.contains('ouv'))f(false)});
+const garde=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},prend=k=>{try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}};
+// le menu revient quand on remonte ; la plume suit le défilement
+let y0=scrollY,att=false;const E=$('.ecs'),suit=()=>{att=false;const y=scrollY;if(!n.classList.contains('ouv')){if(y<innerHeight*.7)B.classList.toggle('navf',false);else if(y<y0-6)B.classList.toggle('navf',true);else if(y>y0+2)B.classList.toggle('navf',false)}y0=y;
+if(E&&!calme){const r=E.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const p=Math.max(0,Math.min(1,(innerHeight*.45-r.top)/(r.height-innerHeight*.75)));E.style.setProperty('--p',p.toFixed(4));$('.ecr',E).classList.toggle('fini',p>.995)}}};
+addEventListener('scroll',()=>{if(!att){att=true;requestAnimationFrame(suit)}},{passive:true});suit();
+// un seul mouvement par bloc choisi, quand il arrive à l'écran
+const O=$$('.mo-a,.sg');if('IntersectionObserver' in window){const io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.18});O.forEach(e=>io.observe(e))}else O.forEach(e=>e.classList.add('vu'));
+// accueil : couleur de la page
+const N=$$('.nu button');N.forEach(b=>b.onclick=()=>{N.forEach(x=>x.setAttribute('aria-pressed',x===b));B.style.setProperty('--a',b.style.getPropertyValue('--k'));B.style.setProperty('--at',b.dataset.t);garde('saly',{t:'',m:'Ma couleur de départ : '+b.getAttribute('aria-label')+'\n',k:b.style.getPropertyValue('--k')})});
+// accueil : le collage suit la souris et ses pièces se déplacent
+const co=$('.co');if(co&&souris){let z=10,P=null,cx=0,cy=0,tx=0,ty=0,run=false;
+const anim=()=>{cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;co.style.setProperty('--mx',cx.toFixed(4));co.style.setProperty('--my',cy.toFixed(4));if(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)requestAnimationFrame(anim);else run=false};
+if(!calme)co.parentNode.addEventListener('pointermove',e=>{if(P)return;tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;if(!run){run=true;requestAnimationFrame(anim)}});
+[...co.children].forEach(c=>{const k=p=>parseFloat(c.style.getPropertyValue(p))||0;
+c.addEventListener('pointerdown',e=>{if(e.button||e.pointerType==='touch')return;e.preventDefault();P={x:e.clientX-k('--dx'),y:e.clientY-k('--dy')};c.style.zIndex=++z;c.classList.add('pris');c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!P||!c.classList.contains('pris'))return;const W=co.clientWidth-c.offsetWidth-c.offsetLeft,H=co.clientHeight-c.offsetHeight-c.offsetTop;c.style.setProperty('--dx',Math.max(-c.offsetLeft,Math.min(W,e.clientX-P.x))+'px');c.style.setProperty('--dy',Math.max(-c.offsetTop,Math.min(H,e.clientY-P.y))+'px')});
+const fin=()=>{P=null;c.classList.toggle('pris',false)};c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin)})}
+$$('a[data-c]').forEach(a=>a.addEventListener('click',()=>garde('saly',{t:'',m:'Ma couleur de départ : '+a.textContent.trim()+'\n',k:a.style.getPropertyValue('--k')})));
+// projets : tri et visionneuse
+const F=$$('.fi button'),mur=$('.mur');F.forEach(b=>b.onclick=()=>{F.forEach(x=>x.setAttribute('aria-pressed',x===b));const g=b.dataset.g;let k=0;$$('li[data-g]',mur).forEach(l=>{l.hidden=!!g&&l.dataset.g!==g;if(!l.hidden)k++});mur.dataset.n=g?k:'';mur.classList.toggle('tri',!!g);$('#compte').textContent=k+' projets affichés'});
+const V=$('.vi2');if(V){let L=[],i=0;const T=$$('a[data-fd]',mur),va=k=>{i=(k+L.length)%L.length;const a=L[i],s=$('img',a),v=$('img',V),g=v.cloneNode();g.src=s.getAttribute('src');g.alt=s.alt;g.className=+s.getAttribute('height')>+s.getAttribute('width')?'haute':'';v.replaceWith(g);$('h2',V).textContent=$('h3',a).textContent;$('.ty3',V).textContent=$('.ty2',a).textContent;$('.de',V).textContent=a.dataset.de;$('.nb',V).textContent=(i+1)+' sur '+L.length;V.style.setProperty('--fd',a.dataset.fd);V.style.setProperty('--en',a.dataset.en);if(V.open)history.replaceState(history.state,'','#'+a.closest('li').id)};
+const ouvre=(a,neuf)=>{L=T.filter(x=>!x.closest('li').hidden);if(!L.includes(a))L=T;va(L.indexOf(a));if(neuf)history.pushState({vue:1},'','#'+a.closest('li').id);V.showModal();V.scrollTop=0;B.style.overflow='hidden'};
+T.forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();ouvre(a,true)}));
+$('.av',V).onclick=()=>va(i-1);$('.ap2',V).onclick=()=>va(i+1);$('.fe',V).onclick=()=>V.close();document.addEventListener('keydown',e=>{if(!V.open)return;if(e.key==='ArrowRight')va(i+1);if(e.key==='ArrowLeft')va(i-1)});
+V.addEventListener('close',()=>{B.style.overflow='';if(history.state&&history.state.vue)history.back();else if(location.hash)history.replaceState(null,'',location.pathname+location.search);if(L[i])L[i].focus()});
+const lien=()=>{const c=location.hash&&document.getElementById(location.hash.slice(1)),a=c&&$('a[data-fd]',c);if(a&&!V.open)ouvre(a);else if(!a&&V.open)V.close()};lien();addEventListener('popstate',lien);addEventListener('hashchange',lien)}
+// projet : couleurs et motifs
+const M=$('.mof');if(M){const C=$$('.cl button'),Y=$$('.ty button');C.forEach(b=>b.onclick=()=>{C.forEach(x=>x.setAttribute('aria-pressed',x===b));M.style.setProperty('--mk',b.style.getPropertyValue('--k'));M.style.setProperty('--me',b.dataset.e)});Y.forEach(b=>b.onclick=()=>{Y.forEach(x=>x.setAttribute('aria-pressed',x===b));$('.mof>svg rect').setAttribute('fill','url(#mo-'+b.dataset.m+')')})}
+// calligraphie : rejouer le tracé, puis le mot suit jusqu'au formulaire
+const re=$('.re');if(re){const s=$('.ecr');s.addEventListener('animationend',()=>s.classList.add('fini'));re.onclick=()=>{s.classList.toggle('fini',false);s.style.animation='none';s.getBoundingClientRect();s.style.animation='plume 3.6s cubic-bezier(.45,.05,.35,1) both'}}
+const P=$('#prenom-f');if(P)P.onsubmit=e=>{e.preventDefault();garde('saly',{t:'calligraphie',m:'Prénom ou mot à calligraphier : '+$('input',P).value.trim()});location.href='contact.html'};
+// Maison Saly : essai au mur, fiche de la pièce
+const D=$('.fiche'),U=$('.mu'),copie=k=>{const c=$('#p'+k+' .pc'),v=c.cloneNode(false);v.append($('.cad',c).cloneNode(true));return v};
+if(U){const pose=()=>{const k=$('[name=piece]:checked',U).value;$('.acc',U).replaceChildren(copie(k));const b=$('.b',U);b.dataset.piece=k;b.textContent='Demander la pièce n° '+k};
+$$('[name=piece]',U).forEach(r=>r.onchange=pose);$$('[name=mur]',U).forEach(r=>r.onchange=()=>U.style.setProperty('--mur',r.value));
+const r0=$('[name=mur]:checked',U);if(r0)U.style.setProperty('--mur',r0.value);pose();
+$$('[data-piece]').forEach(b=>b.onclick=()=>{const k=b.dataset.piece;if(D.dataset.k!==k)$('form',D).reset();D.dataset.k=k;B.style.overflow='hidden';$('h2',D).textContent='Pièce n° '+k;$('.et',D).textContent='';$('.gau',D).replaceChildren(copie(k));$('.gau',D).style.background=U.style.getPropertyValue('--mur');D.showModal()});
+D.addEventListener('close',()=>{B.style.overflow=''});$('.fe',D).onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()}}
+// offres : composer son projet
+const K=$('.cmp');if(K){const q=$$('input',K),t=$('.tab',K),b=$('.b',K),r=$('.nbr',K),maj=()=>{const c=q.filter(x=>x.checked);q.forEach(x=>$('.'+x.value,t).classList.toggle('on',x.checked));t.classList.toggle('nul',!c.length);b.disabled=!c.length;r.textContent=c.length?c.length+(c.length>1?' éléments choisis':' élément choisi'):'Rien de choisi pour l’instant'};q.forEach(x=>x.onchange=maj);maj();
+$('form',K).onsubmit=e=>{e.preventDefault();const c=q.filter(x=>x.checked);garde('saly',{t:c.length===1&&c[0].value==='z6'?'calligraphie':'marque',m:'Je voudrais :\n'+c.map(x=>'- '+x.dataset.n).join('\n')+'\n'});location.href='contact.html'}}
 // formulaires : maquette, rien ne part
-$$('form[data-maquette]').forEach(q=>q.onsubmit=e=>{e.preventDefault();$('.et',q).textContent='Maquette : le formulaire marche, mais rien n’a été envoyé.'});
-const C=$('#contact-f');if(C){const v=prend('saly');if(v)try{const o=JSON.parse(v);const r=$(`input[value="${o.t}"]`,C);if(r)r.checked=true;$('textarea',C).value=o.m}catch(e){}}
-$$('a[data-sujet]').forEach(a=>a.addEventListener('click',()=>garde('saly',JSON.stringify({t:a.dataset.sujet,m:''}))));
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()})})();
+$$('form[data-maquette]').forEach(q=>q.onsubmit=e=>{e.preventDefault();if(q.id==='contact-f')garde('saly',null);$('.et',q).textContent='Maquette : le formulaire marche, mais rien n’a été envoyé.'});
+const C=$('#contact-f');if(C){const o=prend('saly');if(o){const r=o.t&&$(`input[value="${o.t}"]`,C);if(r)r.checked=true;if(o.m)$('textarea',C).value=o.m;if(o.k){B.style.setProperty('--a',o.k);B.style.setProperty('--at','#fff')}}}
+$$('a[data-sujet]').forEach(a=>a.addEventListener('click',()=>garde('saly',{t:a.dataset.sujet,m:''})))})();
