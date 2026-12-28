@@ -47,4 +47,6 @@ $('form',K).onsubmit=e=>{e.preventDefault();const c=q.filter(x=>x.checked);garde
 // formulaires : maquette, rien ne part
 $$('form[data-maquette]').forEach(q=>q.onsubmit=e=>{e.preventDefault();if(q.id==='contact-f')garde('saly',null);$('.et',q).textContent='Maquette : le formulaire marche, mais rien n’a été envoyé.'});
 const C=$('#contact-f');if(C){const o=prend('saly');if(o){const r=o.t&&$(`input[value="${o.t}"]`,C);if(r)r.checked=true;if(o.m)$('textarea',C).value=o.m;if(o.k){B.style.setProperty('--a',o.k);B.style.setProperty('--at','#fff')}}}
-$$('a[data-sujet]').forEach(a=>a.addEventListener('click',()=>garde('saly',{t:a.dataset.sujet,m:''})))})();
+$$('a[data-sujet]').forEach(a=>a.addEventListener('click',()=>garde('saly',{t:a.dataset.sujet,m:''})))
+// la calligraphie du pied s'écrit quand elle est vraiment à l'écran, puis reste entière
+const pg=$('.pied .gch');if(pg){const e=$('.ecr',pg);e.addEventListener('animationend',()=>e.classList.add('fini'));if('IntersectionObserver' in window){const o=new IntersectionObserver(L=>{if(L[0].isIntersecting){pg.classList.add('vu');o.disconnect()}},{threshold:.7});o.observe(pg)}else pg.classList.add('vu')}})();
