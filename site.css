@@ -1,4 +1,5 @@
 @font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url(polices/bodoni.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 900;font-display:swap;src:url(polices/bodoni-italique.woff2) format("woff2")}
 @font-face{font-family:"Jost";font-style:normal;font-weight:100 900;font-display:swap;src:url(polices/jost.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 :root{--noir:#161616;--creme:#ded1c0;--blanc:#efe6da;--terre:#492310;--brun:#753826;--sable:#c3b39c;--beige:#d2c3af;--rose:#cfbfaa;--nuit:#2f4047;--px:clamp(22px,4.6vw,72px);--t:"Bodoni Moda",Didot,serif;--c:Jost,"Century Gothic",sans-serif}
@@ -192,3 +193,11 @@ dialog{margin:auto;border:0;background:var(--creme);color:var(--noir);width:min(
 .p-acc .c1 img{filter:saturate(.55) sepia(.12) brightness(.95)}[style*="--k:#ded1c0"]{box-shadow:inset 0 0 0 1px rgba(22,22,22,.38)}.mof .cl button[style*="--k:#ded1c0"][aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(22,22,22,.38),0 0 0 3px var(--blanc),0 0 0 5px var(--noir)}
 .navf .arr .nav{height:auto}
 @media(max-width:860px) and (max-height:520px){.nav nav.ouv{overflow-y:auto;justify-content:flex-start;padding-block:64px 24px;gap:0}.nav nav.ouv a{font-size:26px;flex:none;padding:6px 0;min-height:44px}}
+/* ---- la phrase du studio */
+.phi{background:var(--creme);padding-block:clamp(88px,10.5vw,168px);text-align:center}.phi p{max-width:none;margin:auto;font:300 clamp(23px,2.75vw,44px)/1.3 var(--c);display:grid;gap:clamp(10px,1.1vw,18px)}
+.phi b{font-weight:300;text-transform:uppercase;letter-spacing:.035em}.phi em{font:italic 400 1.24em/1.1 var(--t);letter-spacing:-.012em;font-optical-sizing:auto}
+.phi span{display:block;transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}.phi span:nth-child(2){transition-delay:.16s}.phi span:nth-child(3){transition-delay:.32s}.js .phi:not(.vu) span{opacity:0;transform:translateY(22px)}
+@media(max-width:600px){.phi p{gap:30px;font-size:clamp(21px,6.2vw,28px)}.phi em,.phi b{display:block}.phi em{font-size:1.4em}.phi b{text-wrap:balance}}
+@media(prefers-reduced-motion:reduce){.js .phi:not(.vu) span{opacity:1;transform:none}}
+/* ---- raccords du nouvel ordre */
+.p-acc .h{background:var(--blanc)}.p-acc .g2 i{background:var(--terre);color:var(--creme)}.p-acc .c3 svg{width:88%;height:82%}
