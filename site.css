@@ -317,3 +317,18 @@ dialog{margin:auto;border:0;background:var(--creme);color:var(--noir);width:min(
 .tab.ar .nom,.tab.ar .ini{font-family:"Sakkal Majalla","Geeza Pro","Noto Naskh Arabic","Traditional Arabic",serif;font-style:normal;line-height:1.25}
 .tab.ar .c1c .ini,.tab.ar .sac .ini{font-size:20cqmin}.tab.ar .hau .ini{font-size:8cqh}.tab.ar .lg{gap:1cqmin}.tab.ar .c1c{translate:-15cqw -21cqh}.tab.ar .c2c{translate:15cqw 20cqh}
 @media(max-width:860px){.cmp #nmq{scroll-margin-top:calc(min(92vw,44svh) + 140px)}}
+/* arrivée : photos et logos envoyés le 28/12 */
+.arr .d img{object-position:22% 22%;filter:saturate(.74) sepia(.16) brightness(.74)}
+.arr .bd{aspect-ratio:512/617}
+/* relecture arrivée */
+.arr .lp,.arr .bd,.arr .vi>div img{animation-fill-mode:backwards}
+.arr .vi::after{background:radial-gradient(ellipse min(46vw,420px) min(44svh,360px) at 50% 47%,rgba(20,17,15,.5),rgba(20,17,15,0)),rgba(24,21,19,.62)}
+.arr .bd{width:clamp(136px,21svh,198px);margin-top:-190px}
+@media(max-width:860px){.arr .g img{object-position:62% 50%}.arr .bd{width:clamp(134px,20svh,176px);margin-top:-122px}}
+@media(max-width:600px){.arr .g img{object-position:71% 50%}}
+@media(max-width:860px) and (max-height:640px){.arr .bd{width:118px;margin-top:-92px}}
+@media(max-height:480px) and (orientation:landscape){.arr .bd{width:76px;margin:-120px 0 4px}}
+.p-acc .c7{--z:22;right:0;top:3%;width:20%;height:38%;border-radius:50vw 50vw 0 0;background:var(--noir);color:var(--creme);display:grid;place-items:center;z-index:2;border:5px solid var(--blanc);animation-delay:.5s}
+.p-acc .c7 svg{height:66%;width:auto;translate:0 5%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sgn{position:relative}.sgn svg{display:block;width:min(100%,480px);height:auto;margin-left:-4px}h1.sgn svg{width:min(100%,620px)}
