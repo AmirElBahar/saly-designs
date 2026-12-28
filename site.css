@@ -1,6 +1,9 @@
 @font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url(polices/bodoni.woff2) format("woff2")}
 @font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 900;font-display:swap;src:url(polices/bodoni-italique.woff2) format("woff2")}
 @font-face{font-family:"Jost";font-style:normal;font-weight:100 900;font-display:swap;src:url(polices/jost.woff2) format("woff2")}
+@font-face{font-family:"Saly Titre";font-style:normal;font-weight:100 900;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(polices/titre.woff2) format("woff2")}
+@font-face{font-family:"Saly Titre";font-style:italic;font-weight:100 900;font-display:swap;src:url(polices/titre-italique.woff2) format("woff2")}
+@font-face{font-family:"Saly Texte";font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+20-7E,U+A1-2FF,U+2000-22FF;src:url(polices/texte.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 :root{--noir:#161617;--creme:#dfd2c0;--blanc:#efe6da;--terre:#492210;--brun:#743925;--sable:#c3b39c;--beige:#d2c3af;--rose:#cfbfaa;--nuit:#2e4047;--px:clamp(22px,4.6vw,72px);--t:"Bodoni Moda",Didot,serif;--c:Jost,"Century Gothic",sans-serif}
 body{font:400 18px/1.55 var(--c);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -160,7 +163,7 @@ dialog{margin:auto;border:0;background:var(--creme);color:var(--noir);width:min(
 .acr .lg{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:14px}.acr .lg h3{font-size:clamp(21px,1.7vw,27px);margin:0}.acr .lg p{margin:0!important;order:3;width:100%;color:#5c544c;font-size:16px}.acr .lg button{min-height:44px}
 .ma .m1,.ma .m2{background:none}.ma .v .pc.arc{border:0;display:block;align-self:flex-end;height:auto;aspect-ratio:auto;border-radius:0}.ma .v .cad{padding-bottom:0}.ma .v .m1{width:60%}.ma .v .m2{width:36%}.ma .v{overflow:hidden}
 .mu label .pt{background-size:cover;background-position:50% 50%}.sce .acc .pc.pay{width:150%;margin-left:-22%;margin-top:14%}
-.det{background:url(img/piece6.webp) 50% 50%/cover;aspect-ratio:.84}.dt2{max-width:560px;width:100%}.dt2 .ph2{margin-top:14px;font-size:16px}
+.det{background:url(img/piece6.webp) 50% 100%/112%;aspect-ratio:.84}.dt2{max-width:560px;width:100%}.dt2 .ph2{margin-top:14px;font-size:16px}
 .fiche .fe{right:0;top:0;padding:0 18px;background:var(--creme);color:var(--noir);z-index:3}.dg .gau .pc.pay{max-width:100%}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.acr .omb{animation:ombre linear both;animation-timeline:view()}}}@keyframes ombre{from{translate:20px -30px}to{translate:-20px 30px}}
 @media(max-width:860px){.acr .hd2{display:block}.acr .hd2 p{margin-top:18px}.acr .omb{width:130%;right:-40%;top:0}.acr ul{grid-template-columns:repeat(12,1fr);row-gap:44px}.acr li:nth-child(1){grid-area:auto/1/auto/11}.acr li:nth-child(2){grid-area:auto/1/auto/13}.acr li:nth-child(3){grid-area:auto/1/auto/6}.acr li:nth-child(4){grid-area:auto/7/auto/13}.acr li:nth-child(5){grid-area:auto/3/auto/13}.ma .v{padding-top:20px}.dg .gau .pc.pay{max-width:240px}.sce .acc .pc.pay{width:134%;margin-left:-17%}}
@@ -340,3 +343,10 @@ dialog{margin:auto;border:0;background:var(--creme);color:var(--noir);width:min(
 .crz{white-space:nowrap;display:inline-flex;align-items:center;gap:12px}.crz em{font-family:var(--t);font-style:italic;font-size:1.25em;color:var(--noir)}.crz svg{height:30px;width:auto;color:var(--noir)}
 @media(max-width:480px){.crz{gap:8px}.crz em{font-size:1.1em}.crz svg{height:26px}.pied .lig{gap:4px 12px}}
 @media(max-width:860px){.inq{place-items:start center;padding-top:64px}.inq::after{background:linear-gradient(rgba(24,21,19,.72) 55%,rgba(24,21,19,.5))}.inq{min-height:max(76svh,660px);background:#a08a77}.inq>img{object-position:70% 100%;scale:1;top:auto;bottom:0;height:80%;mask-image:linear-gradient(transparent,#000 22%)}}
+/* calligraphie : le logo dans les deux alphabets, puis deux œuvres */
+.bi{display:grid;grid-template-columns:1fr 1fr}.bi>.fr,.bi>.ar{display:grid;place-items:center;height:min(82svh,56vw);min-height:420px}.bi>.fr{background:var(--fond,#dfd2c0);color:var(--noir)}.bi>.ar{background:#492210;color:#dfd2c0}.bi>.fr svg{height:58%;width:auto}.bi>.ar svg{height:68%;width:auto}
+.bi .le{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr;column-gap:60px;row-gap:14px;align-items:end;padding:clamp(48px,6vw,88px) var(--px)}.bi .le h2{font-size:clamp(38px,5vw,76px);grid-row:1/3}.bi .le p{max-width:27em}.bi .le .l{justify-self:start}
+.cx{display:grid;grid-template-columns:7fr 4fr;column-gap:clamp(40px,8vw,130px);row-gap:clamp(30px,3.4vw,52px);align-items:start}.cx>h2{font-size:clamp(38px,5vw,76px);align-self:start}.cx figure{margin:0}.cx .or{grid-column:1;grid-row:2}.cx .ca3{background:#492210;padding:clamp(22px,4.4vw,70px);display:grid;place-items:center}.cx .ca3 img{display:block;width:100%;max-width:864px;height:auto}.cx .ta{grid-column:2;grid-row:1/4}.cx figcaption{margin-top:20px}.cx h3{font-size:clamp(22px,1.8vw,28px);margin:0 0 4px}.cx figcaption p{color:#5c544c;font-size:16px;margin:0}.cx .au2{grid-column:1;font-size:clamp(18px,1.4vw,21px);max-width:30em;margin:0}
+@media(max-width:860px){.bi>.fr,.bi>.ar{height:62vw;min-height:0}.bi .le{grid-template-columns:1fr;row-gap:18px}.bi .le h2{grid-row:auto}.cx{grid-template-columns:1fr;row-gap:44px}.cx .or,.cx .ta,.cx .au2{grid-column:1;grid-row:auto}.cx .ta{width:78%;justify-self:end}}
+/* polices de Salma */
+:root{--t:"Saly Titre","Bodoni Moda",Didot,serif;--c:"Saly Texte",Jost,"Century Gothic",sans-serif}
