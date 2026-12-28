@@ -352,6 +352,8 @@ dialog{margin:auto;border:0;background:var(--creme);color:var(--noir);width:min(
 .hp h1{font-size:clamp(50px,7vw,120px)}
 .cmp .ch8 label{font:400 16px/1.4 var(--c)}
 .acr .lg p,.ma .nt{color:#443c35}.mxx{font-size:16px;margin:8px 0 0}.mxx:empty{display:none}
+@media(min-width:861px){.ca h1{max-width:9.5em}}
+.ti{white-space:nowrap}@media(min-width:861px){.ca h1{font-size:clamp(44px,4.7vw,78px)}.acr .lg h3{font-size:21px}}
 /* polices de Salma */
 :root{--t:"Saly Titre","Bodoni Moda",Didot,serif;--c:"Saly Texte",Jost,"Century Gothic",sans-serif}
-h1,h2{-webkit-text-stroke:.5px currentColor}.fin h2{-webkit-text-stroke:.3px currentColor}.su h2,.inq h2,.cmp .ch8 label,.cmp .nmq label{-webkit-text-stroke:0}
+h3,.nmq input,.fq summary{-webkit-text-stroke:.45px currentColor}h1,h2{-webkit-text-stroke:.5px currentColor}.fin h2{-webkit-text-stroke:.3px currentColor}.su h2,.inq h2,.cmp .ch8 label,.cmp .nmq label{-webkit-text-stroke:0}
