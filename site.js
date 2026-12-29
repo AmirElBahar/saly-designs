@@ -55,8 +55,8 @@ $('form',K).onsubmit=v=>{v.preventDefault();const c=q.filter(x=>x.checked);if(!c
 const C=$('#contact-f');if(C){const o=prend('saly')||{},c=prend('teinte'),l=o.m&&o.t==='calligraphie'?null:prend('cases'),r=o.t&&$(`input[value="${o.t}"]`,C),T=$('textarea',C),f=$('[name=marque]',C),w=prend('marque');
 // le message préparé, puis ce que le visiteur a déjà écrit lui-même : rien de lui n'est écrasé
 const m=(c?'Ma couleur de départ : '+c.n+'\n':'')+(l&&l.length?'Je voudrais :\n'+l.map(x=>'- '+x.n).join('\n')+'\n':'')+(o.m||''),d=prend('brouillon');
-C.pre=m;if(r)r.checked=true;T.value=!d?m:d.m===m?d.x:d.m&&d.x.includes(d.m)?d.x.replace(d.m,()=>m):m+d.x;
-const haut=()=>{T.style.height='auto';T.style.height=Math.min(T.scrollHeight+4,520)+'px'};T.addEventListener('input',()=>{garde('brouillon',{m,x:T.value});haut()});haut();document.fonts.ready.then(haut);
+const dn=d&&(d.n===undefined?d.m:d.n);C.pre=d&&dn===m?d.m:m;if(r)r.checked=true;T.value=!d?m:dn===m?d.x:d.m&&d.x.includes(d.m)?d.x.replace(d.m,()=>m):m+d.x;
+const haut=()=>{T.style.height='auto';T.style.height=Math.min(T.scrollHeight+4,520)+'px'};T.addEventListener('input',()=>{garde('brouillon',{m:C.pre,n:m,x:T.value});haut()});haut();document.fonts.ready.then(haut);
 if(f){if(w)f.value=w;f.addEventListener('input',()=>garde('marque',f.value.trim()||null))}if(c){B.style.setProperty('--a',c.k);B.style.setProperty('--at','#fff')}}
 $$('a[data-sujet]').forEach(a=>a.addEventListener('click',()=>garde('saly',{t:a.dataset.sujet,m:(prend('saly')||{}).m||''})))
 // formulaires : le message s'ouvre dans WhatsApp ou la messagerie du visiteur, le site n'envoie et ne garde rien
@@ -71,8 +71,8 @@ const a=document.createElement('a');a.href=u;if(!mail){a.target='_blank';a.rel='
 n.textContent='Aperçu : rien n’est parti. À l’ouverture, ce bouton ouvrira '+(mail?'votre messagerie':'WhatsApp')+'. ';
 const c=document.createElement('button');c.type='button';c.className='cop';c.textContent='Copier le message';c.onclick=async()=>{c.textContent=await copier(lire())?'Message copié':'Copie impossible'};n.append(c);;n.scrollIntoView({block:'nearest'})}});
 // changer de langue sur la page contact : ce que le visiteur a écrit le suit
-if(C){const T=$('textarea',C),N=['nom','marque','pays','budget','delai'],S=sessionStorage;try{const v=JSON.parse(S.getItem('passage'));S.removeItem('passage');if(v){N.forEach(k=>{if(v[k])$('[name='+k+']',C).value=v[k]});const s=$('input[value="'+v.sujet+'"]',C);if(s)s.checked=true;if(v.msg){const d=C.pre;T.value=d+(d&&!d.endsWith('\n')?'\n':'')+v.msg;T.dispatchEvent(new Event('input'))}}}catch(_){}
-const pre=C.pre;$$('.lang').forEach(a=>a.addEventListener('click',()=>{const F=new FormData(C),v={sujet:F.get('sujet')};N.forEach(k=>v[k]=(F.get(k)||'').trim());v.msg=pre&&T.value.includes(pre)?T.value.replace(pre,'').trim():T.value.trim();try{S.setItem('passage',JSON.stringify(v))}catch(_){}}))}
+if(C){const T=$('textarea',C),N=['nom','marque','pays','budget','delai'],S=sessionStorage;try{const v=JSON.parse(S.getItem('passage'));S.removeItem('passage');if(v){N.forEach(k=>{if(v[k])$('[name='+k+']',C).value=v[k]});const s=$('input[value="'+v.sujet+'"]',C);if(s)s.checked=true;C.pre=v.pre;T.value=v.msg;T.dispatchEvent(new Event('input'))}}catch(_){}
+$$('.lang').forEach(a=>a.addEventListener('click',()=>{const F=new FormData(C),v={sujet:F.get('sujet')};N.forEach(k=>v[k]=(F.get(k)||'').trim());v.pre=C.pre;v.msg=T.value;try{S.setItem('passage',JSON.stringify(v))}catch(_){}}))}
 const ou=$('#oubli');if(ou)ou.onclick=()=>{['teinte','marque','cases','saly','brouillon'].forEach(k=>['','en-'].forEach(l=>{try{bo(k).removeItem(l+k)}catch(_){}}));try{sessionStorage.removeItem('passage')}catch(_){}$('.et',ou.parentNode).textContent='C’est effacé.'};
 // la calligraphie du pied s'écrit quand elle est vraiment à l'écran, puis reste entière
 const pg=$('.pied .gch');if(pg){const e=$('.ecr',pg);e.addEventListener('animationend',()=>e.classList.add('fini'));if('IntersectionObserver' in window){const li=$('.pied .lig');let a=0,z=0;const o=new IntersectionObserver(L=>{for(const x of L)x.target===pg?a=x.intersectionRatio:z=x.isIntersecting;if(a>=.7||(z&&a>.1)){pg.classList.add('vu');o.disconnect()}},{threshold:[0,.12,.4,.7]});o.observe(pg);if(li)o.observe(li)}else pg.classList.add('vu')}})();
