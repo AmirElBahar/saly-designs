@@ -356,6 +356,12 @@ dialog{margin:auto;border:0;background:var(--creme);color:var(--noir);width:min(
 .ti{white-space:nowrap}@media(min-width:861px){.ca h1{font-size:clamp(44px,4.7vw,78px)}.acr .lg h3{font-size:21px}}
 /* polices de Salma */
 :root{--t:"Saly Titre","Bodoni Moda",Didot,serif;--c:"Saly Texte",Jost,"Century Gothic",sans-serif}
+/* monogramme sur noir partout où il est dans un cadre (Amir, 29/12) ; la calligraphie voisine passe au bleu nuit */
+.p-acc .g1 i,.o3 article:nth-child(1) i,.va div:nth-child(1){background:var(--noir);color:var(--creme)}
+.o3 article:nth-child(3) i{background:var(--nuit)}
+.ct.sd,.p-acc .ct.sd{background:var(--noir);color:var(--creme)}
+/* logo reçu : lettres plus espacées, donc un peu plus large pour garder la même hauteur de lettres */
+.nav .m{width:212px}@media(max-width:860px){.nav .m{width:164px}}
 h3,.nmq input,.fq summary{-webkit-text-stroke:.45px currentColor}h1,h2{-webkit-text-stroke:.5px currentColor}.fin h2{-webkit-text-stroke:.3px currentColor}.su h2,.inq h2,.cmp .ch8 label,.cmp .nmq label{-webkit-text-stroke:0}
 /* italique : Instrument Serif, traits assez solides pour se passer de renfort */
 .phi em,.inq .it,.fin h2,.crz em,.ini{-webkit-text-stroke:0;letter-spacing:0}.phi em{font-size:1.22em;margin-right:.06em}.phi em,.inq .it,.fin h2,.crz em{word-spacing:.06em}
