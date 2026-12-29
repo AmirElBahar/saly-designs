@@ -1,8 +1,10 @@
 (()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],B=document.body;
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,souris=matchMedia('(hover:hover) and (pointer:fine)').matches;
+$$('form button[disabled]').forEach(b=>b.disabled=false);
 // menu
 const m=$('.mn'),n=$('.nav nav'),f=o=>{n.classList.toggle('ouv',o);m.setAttribute('aria-expanded',o);m.textContent=o?'Fermer':'Menu';B.style.overflow=o?'hidden':''};
 m.onclick=()=>f(!n.classList.contains('ouv'));addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('ouv')){f(false);m.focus()}if(e.key==='Tab'&&n.classList.contains('ouv')){const L=[...$$('a',n),m],i=L.indexOf(document.activeElement);e.preventDefault();L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus()}});matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches&&n.classList.contains('ouv'))f(false)});
+['teinte','marque','cases','en-teinte','en-marque','en-cases'].forEach(k=>{try{const o=JSON.parse(localStorage.getItem(k));if(o&&Date.now()-o.d>=6048e5)localStorage.removeItem(k)}catch(_){}});
 const LG=['teinte','marque','cases'],bo=k=>LG.includes(k)?localStorage:sessionStorage,garde=(k,v)=>{try{v===null?bo(k).removeItem(k):bo(k).setItem(k,JSON.stringify({v,d:Date.now()}))}catch(e){}},prend=k=>{try{const o=JSON.parse(bo(k).getItem(k));return o&&Date.now()-o.d<6048e5?o.v:null}catch(e){return null}};
 // le menu revient quand on remonte ; la plume suit le défilement
 let y0=scrollY,att=false;const E=$('.ecs'),suit=()=>{att=false;const y=scrollY;if(!n.classList.contains('ouv')){if(y<innerHeight*.7)B.classList.toggle('navf',false);else if(y<y0-6)B.classList.toggle('navf',true);else if(y>y0+2)B.classList.toggle('navf',false)}y0=y;
@@ -11,7 +13,7 @@ addEventListener('scroll',()=>{if(!att){att=true;requestAnimationFrame(suit)}},{
 // un seul mouvement par bloc choisi, quand il arrive à l'écran
 const O=$$('.mo-a,.sg');if('IntersectionObserver' in window){const io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}}),{threshold:.18});O.forEach(e=>io.observe(e))}else O.forEach(e=>e.classList.add('vu'));
 // accueil : couleur de la page
-const N=$$('.nu button'),teinte=b=>{const k=b.style.getPropertyValue('--k'),n=b.textContent.trim();N.forEach(x=>x.setAttribute('aria-pressed',x===b));B.style.setProperty('--a',k);B.style.setProperty('--at',b.dataset.t);garde('teinte',{n,k});const e=$('#ecc');if(e)e.textContent='Commencer en '+n.toLowerCase()};N.forEach(b=>b.onclick=()=>teinte(b));if(N.length){const c=prend('teinte'),b=c&&N.find(x=>x.textContent.trim()===c.n);if(b)teinte(b)}
+const N=$$('.nu button'),teinte=(b,lu)=>{const k=b.style.getPropertyValue('--k'),n=b.textContent.trim();N.forEach(x=>x.setAttribute('aria-pressed',x===b));B.style.setProperty('--a',k);B.style.setProperty('--at',b.dataset.t);if(!lu)garde('teinte',{n,k});const e=$('#ecc');if(e)e.textContent='Commencer en '+n.toLowerCase()};N.forEach(b=>b.onclick=()=>teinte(b));if(N.length){const c=prend('teinte'),b=c&&N.find(x=>x.textContent.trim()===c.n);if(b)teinte(b,1)}
 // accueil : le collage suit la souris et ses pièces se déplacent
 const co=$('.co');if(co&&souris){let z=10,P=null,cx=0,cy=0,tx=0,ty=0,run=false;
 const anim=()=>{cx+=(tx-cx)*.09;cy+=(ty-cy)*.09;co.style.setProperty('--mx',cx.toFixed(4));co.style.setProperty('--my',cy.toFixed(4));if(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)requestAnimationFrame(anim);else run=false};
@@ -39,7 +41,7 @@ if(U){const pose=()=>{const k=$('[name=piece]:checked',U).value;$('.acc',U).repl
 $$('[name=piece]',U).forEach(r=>r.onchange=pose);$$('[name=mur]',U).forEach(r=>r.onchange=()=>U.style.setProperty('--mur',r.value));
 const r0=$('[name=mur]:checked',U);if(r0)U.style.setProperty('--mur',r0.value);pose();
 $$('[data-piece]').forEach(b=>b.onclick=()=>{const k=b.dataset.piece;if(D.dataset.k!==k)$('form',D).reset();D.dataset.k=k;B.style.overflow='hidden';$('h2',D).textContent='Pièce n° '+k;$('.et',D).textContent='';$('.gau',D).replaceChildren(copie(k));$('.gau',D).style.background=U.style.getPropertyValue('--mur');D.showModal()});
-D.addEventListener('close',()=>{B.style.overflow=''});$('.fe',D).onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()}}
+D.addEventListener('close',()=>{B.style.overflow=''});$('.fe',D).onclick=()=>D.close();let fond=0;D.onpointerdown=e=>{fond=e.target===D};D.onclick=e=>{if(fond&&e.target===D)D.close()}}
 // offres : composer son projet
 const K=$('.cmp');if(K){
 // une disposition par nombre d'éléments, sur 12 x 12 : colonne, ligne, largeur, hauteur
@@ -50,14 +52,27 @@ const nom=()=>{$('#nmq-m',K).textContent=e.value.length>=e.maxLength?'40 caract�
 const pose=()=>{const v=prend('cases');if(v)q.forEach(x=>x.checked=v.some(y=>y.z===x.value));maj()},note=()=>garde('cases',q.filter(x=>x.checked).map(x=>({z:x.value,n:x.dataset.n})));
 e.value=prend('marque')||'';e.oninput=()=>{nom();garde('marque',e.value.trim()||null)};e.onkeydown=v=>{if(v.key==='Enter'&&!v.isComposing){v.preventDefault();e.blur()}};nom();document.fonts.ready.then(nom);q.forEach(x=>x.onchange=()=>{maj();note()});pose();addEventListener('pageshow',()=>{nom();pose()});
 $('form',K).onsubmit=v=>{v.preventDefault();const c=q.filter(x=>x.checked);if(!c.length)return;note();const y=N.find(x=>x.getAttribute('aria-pressed')==='true');if(y)teinte(y);garde('saly',{t:c.length===1&&c[0].value==='z6'?'calligraphie':'marque',m:''});location.href='contact.html'}}
-// formulaires : maquette, rien ne part
-$$('form[data-maquette]').forEach(q=>q.onsubmit=e=>{e.preventDefault();if(q.id==='contact-f'){['saly','teinte','marque','cases','brouillon'].forEach(k=>garde(k,null))}$('.et',q).textContent='Maquette : le formulaire marche, mais rien n’a été envoyé.'});
-const C=$('#contact-f');if(C){const o=prend('saly')||{},c=prend('teinte'),l=prend('cases'),r=o.t&&$(`input[value="${o.t}"]`,C),T=$('textarea',C),f=$('[name=marque]',C),w=prend('marque');
+const C=$('#contact-f');if(C){const o=prend('saly')||{},c=prend('teinte'),l=o.m&&o.t==='calligraphie'?null:prend('cases'),r=o.t&&$(`input[value="${o.t}"]`,C),T=$('textarea',C),f=$('[name=marque]',C),w=prend('marque');
 // le message préparé, puis ce que le visiteur a déjà écrit lui-même : rien de lui n'est écrasé
 const m=(c?'Ma couleur de départ : '+c.n+'\n':'')+(l&&l.length?'Je voudrais :\n'+l.map(x=>'- '+x.n).join('\n')+'\n':'')+(o.m||''),d=prend('brouillon');
-if(r)r.checked=true;T.value=!d?m:d.m===m?d.x:d.m&&d.x.includes(d.m)?d.x.replace(d.m,()=>m):m+d.x;
+C.pre=m;if(r)r.checked=true;T.value=!d?m:d.m===m?d.x:d.m&&d.x.includes(d.m)?d.x.replace(d.m,()=>m):m+d.x;
 const haut=()=>{T.style.height='auto';T.style.height=Math.min(T.scrollHeight+4,520)+'px'};T.addEventListener('input',()=>{garde('brouillon',{m,x:T.value});haut()});haut();document.fonts.ready.then(haut);
 if(f){if(w)f.value=w;f.addEventListener('input',()=>garde('marque',f.value.trim()||null))}if(c){B.style.setProperty('--a',c.k);B.style.setProperty('--at','#fff')}}
 $$('a[data-sujet]').forEach(a=>a.addEventListener('click',()=>garde('saly',{t:a.dataset.sujet,m:(prend('saly')||{}).m||''})))
+// formulaires : le message s'ouvre dans WhatsApp ou la messagerie du visiteur, le site n'envoie et ne garde rien
+const WA='',ML='';$$('form[data-envoi]').forEach(q=>{const x=k=>(new FormData(q).get(k)||'').trim(),p=q.closest('.fiche'),n=$('.et',q),
+sj=()=>p?$('h2',p).textContent+', Maison Saly':{marque:'Une marque',calligraphie:'Une calligraphie',piece:'Une pièce Maison Saly'}[x('sujet')]||'Votre studio',
+lire=()=>['Bonjour Salma, je m’appelle '+x('nom')+'.','Sujet : '+sj(),x('msg'),...[['marque','Ma marque'],['pays','Mon pays'],['budget','Mon budget'],['delai','Pour quand']].filter(a=>x(a[0])).map(a=>a[1]+' : '+x(a[0]))].filter(Boolean).join('\n\n'),
+copier=async t=>{try{await navigator.clipboard.writeText(t);return 1}catch(_){const z=document.createElement('textarea');z.value=t;q.append(z);z.select();const ok=document.execCommand('copy');z.remove();return ok}};const vu={};
+q.onsubmit=e=>{e.preventDefault();const mail=(e.submitter&&e.submitter.value||(ML?'mail':'wa'))==='mail';if(Date.now()-vu[mail]<1000)return;
+if(!x('nom')||(!p&&!x('msg'))){const v=$(x('nom')?'textarea':'[name=nom]',q);v.value='';v.reportValidity();return}vu[mail]=Date.now();
+const t=lire(),mm=b=>'mailto:'+ML+'?subject='+encodeURIComponent(sj()+', '+x('nom'))+'&body='+encodeURIComponent(b.replace(/\n/g,'\r\n'));let u=mail?mm(t):'https://wa.me/'+WA+'?text='+encodeURIComponent(t);const long=mail&&u.length>1900;if(long){copier(t);u=mm('Bonjour Salma,\n\n')}
+const a=document.createElement('a');a.href=u;if(!mail){a.target='_blank';a.rel='noopener'}
+n.textContent='Aperçu : rien n’est parti. À l’ouverture, ce bouton ouvrira '+(mail?'votre messagerie':'WhatsApp')+'. ';
+const c=document.createElement('button');c.type='button';c.className='cop';c.textContent='Copier le message';c.onclick=async()=>{c.textContent=await copier(lire())?'Message copié':'Copie impossible'};n.append(c);;n.scrollIntoView({block:'nearest'})}});
+// changer de langue sur la page contact : ce que le visiteur a écrit le suit
+if(C){const T=$('textarea',C),N=['nom','marque','pays','budget','delai'],S=sessionStorage;try{const v=JSON.parse(S.getItem('passage'));S.removeItem('passage');if(v){N.forEach(k=>{if(v[k])$('[name='+k+']',C).value=v[k]});const s=$('input[value="'+v.sujet+'"]',C);if(s)s.checked=true;if(v.msg){const d=C.pre;T.value=d+(d&&!d.endsWith('\n')?'\n':'')+v.msg;T.dispatchEvent(new Event('input'))}}}catch(_){}
+const pre=C.pre;$$('.lang').forEach(a=>a.addEventListener('click',()=>{const F=new FormData(C),v={sujet:F.get('sujet')};N.forEach(k=>v[k]=(F.get(k)||'').trim());v.msg=pre&&T.value.includes(pre)?T.value.replace(pre,'').trim():T.value.trim();try{S.setItem('passage',JSON.stringify(v))}catch(_){}}))}
+const ou=$('#oubli');if(ou)ou.onclick=()=>{['teinte','marque','cases','saly','brouillon'].forEach(k=>['','en-'].forEach(l=>{try{bo(k).removeItem(l+k)}catch(_){}}));try{sessionStorage.removeItem('passage')}catch(_){}$('.et',ou.parentNode).textContent='C’est effacé.'};
 // la calligraphie du pied s'écrit quand elle est vraiment à l'écran, puis reste entière
 const pg=$('.pied .gch');if(pg){const e=$('.ecr',pg);e.addEventListener('animationend',()=>e.classList.add('fini'));if('IntersectionObserver' in window){const li=$('.pied .lig');let a=0,z=0;const o=new IntersectionObserver(L=>{for(const x of L)x.target===pg?a=x.intersectionRatio:z=x.isIntersecting;if(a>=.7||(z&&a>.1)){pg.classList.add('vu');o.disconnect()}},{threshold:[0,.12,.4,.7]});o.observe(pg);if(li)o.observe(li)}else pg.classList.add('vu')}})();
