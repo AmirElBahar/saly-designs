@@ -3,7 +3,7 @@
 @font-face{font-family:"Jost";font-style:normal;font-weight:100 900;font-display:swap;src:url(polices/jost.woff2) format("woff2")}
 @font-face{font-family:"Saly Titre";font-style:normal;font-weight:100 900;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(polices/titre.woff2) format("woff2")}
 @font-face{font-family:"Saly Titre";font-style:italic;font-weight:100 900;font-display:swap;src:url(polices/titre-italique.woff2) format("woff2")}
-@font-face{font-family:"Saly Texte";font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+20-7E,U+A1-2FF,U+2000-22FF;src:url(polices/texte.woff2) format("woff2")}
+@font-face{font-family:"Saly Texte";font-style:normal;font-weight:100 900;font-display:swap;size-adjust:96%;ascent-override:83%;descent-override:17%;line-gap-override:0%;unicode-range:U+20-26,U+2A-7E,U+A1-AA,U+AC-BA,U+BC-2FF,U+2000-2017,U+201A-22FF;src:url(polices/texte.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 :root{--noir:#161617;--creme:#dfd2c0;--blanc:#efe6da;--terre:#492210;--brun:#743925;--sable:#c3b39c;--beige:#d2c3af;--rose:#cfbfaa;--nuit:#2e4047;--px:clamp(22px,4.6vw,72px);--t:"Bodoni Moda",Didot,serif;--c:Jost,"Century Gothic",sans-serif}
 body{font:400 16px/1.55 var(--c);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -357,3 +357,6 @@ dialog{margin:auto;border:0;background:var(--creme);color:var(--noir);width:min(
 /* polices de Salma */
 :root{--t:"Saly Titre","Bodoni Moda",Didot,serif;--c:"Saly Texte",Jost,"Century Gothic",sans-serif}
 h3,.nmq input,.fq summary{-webkit-text-stroke:.45px currentColor}h1,h2{-webkit-text-stroke:.5px currentColor}.fin h2{-webkit-text-stroke:.3px currentColor}.su h2,.inq h2,.cmp .ch8 label,.cmp .nmq label{-webkit-text-stroke:0}
+/* italique : Instrument Serif, traits assez solides pour se passer de renfort */
+.phi em,.inq .it,.fin h2,.crz em,.ini{-webkit-text-stroke:0;letter-spacing:0}.phi em{font-size:1.22em;margin-right:.06em}.phi em,.inq .it,.fin h2,.crz em{word-spacing:.06em}
+@media(max-width:860px){.phi em{font-size:1.4em}}
